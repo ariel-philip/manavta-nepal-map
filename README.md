@@ -2,7 +2,7 @@
 
 An interactive terrain map of Nepal that shows where [Manavta Project](https://www.manavtaproject.org) works. Select a marker or a project card to fly to that location, read a short description, and open the project's page.
 
-**Live map:** https://mactrevors349-afk.github.io/manavta-nepal-map/
+**Live map:** https://arielphilip.github.io/manavta-nepal-map/
 
 I built this for Manavta Project, my homeroom teacher's NGO. It appears on the [Projects page](https://www.manavtaproject.org/projects-1) of their website.
 

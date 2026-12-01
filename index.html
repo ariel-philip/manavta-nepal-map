@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manavta Projects in Nepal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=EB+Garamond:ital@0;1&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+.mp{--accent:#ffb020;color:inherit;font-family:Arial,Helvetica,sans-serif;max-width:1000px;margin:0 auto;padding:8px 0 24px;box-sizing:border-box;background:transparent}
+.mp *{box-sizing:border-box}
+.mp header{padding:8px 2px 4px}
+.mp h1{margin:0;font-size:1.6rem;line-height:1.2;color:inherit}
+.mp header p{margin:6px 0 0;opacity:.7;font-size:.95rem}
+.mp .wrap{padding:8px 0}
+.mp .box{position:relative}
+.mp svg#map{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.18);touch-action:pan-y;cursor:grab}
+.mp .ctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:4px}
+.mp .ctl button{width:34px;height:34px;border:1px solid rgba(0,0,0,.15);border-radius:6px;background:rgba(255,255,255,.92);color:#222;font-size:18px;cursor:pointer;padding:0}
+.mp .ctl button:hover{background:var(--accent)}
+.mp .tip{position:absolute;z-index:3;width:min(270px,80%);transform:translateX(-50%);text-align:center;pointer-events:none;opacity:0;transition:opacity .35s;color:#fff;text-shadow:0 0 3px #000,0 0 6px #000,0 1px 12px #000}
+.mp .tip.on{opacity:1}
+.mp .tip b{display:block;font-size:1.05rem;margin-bottom:4px}
+.mp .tip span{font-size:.9rem;line-height:1.35}
+.mp .tip .caret{display:inline-block;width:2px;height:1em;background:#fff;vertical-align:-2px;margin-left:1px;animation:cb .7s steps(1) infinite}
+@keyframes cb{50%{opacity:0}}
+.mp .tip button{pointer-events:none;margin-top:10px;padding:9px 18px;border:0;border-radius:999px;background:#ffb020;color:#111;font-weight:700;font-size:.9rem;cursor:pointer;opacity:0;transform:translateY(6px);transition:all .35s;text-shadow:none;box-shadow:0 2px 10px #0006}
+.mp .tip button.show{opacity:1;transform:none}
+.mp .tip.on button.show{pointer-events:auto}
+.mp .toast{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:#fff;color:#111;padding:9px 14px;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.3);display:none;font-size:.9rem}
+.mp .toast a{color:#111;font-weight:700}
+.mp .pulse{animation:mp 2s ease-out infinite}
+@keyframes mp{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}
+.mp .pin{cursor:pointer}
+.mp .pin:hover .dot{fill:#fff}
+.mp .pl{font-weight:700;fill:#fff;paint-order:stroke;stroke:#000;stroke-width:calc(3px / var(--z,1));stroke-linejoin:round;font-family:Arial,sans-serif}
+.mp .ct{font-size:calc(8.5px / var(--z,1));fill:#fff;paint-order:stroke;stroke:#0009;stroke-width:calc(2px / var(--z,1));stroke-linejoin:round;font-family:Arial,sans-serif}
+.mp .cn{fill:#fff;opacity:.6;font-weight:700;letter-spacing:6px;font-family:Arial,sans-serif;font-size:17px}
+.mp .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:14px}
+.mp .list a{cursor:pointer;background:transparent;border:1px solid rgba(128,128,128,.4);border-radius:10px;padding:12px;color:inherit;text-decoration:none;font-size:.92rem}
+.mp .list a:hover{border-color:var(--accent)}
+.mp .list small{display:block;opacity:.7;margin-top:3px}
+.mp .note{opacity:.7;font-size:.78rem;margin-top:12px}
+
+.mp .dbtns button{background:transparent;color:inherit;border:1px solid rgba(128,128,128,.55)}
+.mp .dbtns a{background:var(--accent);color:#111;border:1px solid var(--accent)}
+.mp #cities circle,.mp #peaks path{transform-box:fill-box;transform-origin:center;transform:scale(calc(1 / var(--z,1)))}
+
+.mp{--accent:#BFD84A;--blue:#86CEF5;--ink:#111;font-family:"Edmondsans","Jost","Josefin Sans",Arial,sans-serif}
+.mp h1{font-family:"Vincent","Bebas Neue",Impact,sans-serif;font-weight:400;font-size:2.4rem;letter-spacing:.06em;text-transform:uppercase;line-height:1.05}
+.mp h1::after{content:"";display:block;width:64px;height:5px;background:var(--accent);margin-top:10px}
+.mp header p{font-size:1rem;opacity:.8}
+.mp .ctl button{background:#fff;border:1px solid rgba(0,0,0,.12)}
+.mp .ctl button:hover{background:var(--accent);color:#111}
+.mp .pin:hover .dot{fill:#BFD84A}
+.mp .pl{fill:#111;stroke:#fff;stroke-width:calc(5px / var(--z,1));font-family:"Jost",Arial,sans-serif;font-weight:600;letter-spacing:.2px}
+.mp .ct{fill:#111;stroke:#fff;stroke-width:calc(3px / var(--z,1));font-family:"Jost",Arial,sans-serif;font-weight:500}
+.mp .cn{fill:#fff;opacity:1;font-family:"Vincent","Bebas Neue",Impact,sans-serif;font-weight:400;stroke:rgba(0,0,0,.28);stroke-width:calc(2px / var(--z,1));paint-order:stroke;font-size:calc(22px / var(--z,1));letter-spacing:calc(7px / var(--z,1))}
+.mp .tip b{font-family:"Vincent","Bebas Neue",Impact,sans-serif;font-weight:400;font-size:1.6rem;letter-spacing:.06em;text-transform:uppercase;color:#E5EFB7}
+.mp .tip span{font-family:"Jost",Arial,sans-serif;font-size:.95rem}
+.mp .tip button{background:var(--accent);color:#111;font-family:"Jost",Arial,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;padding:11px 24px}
+.mp .list a{border:0;border-radius:0;background:var(--accent);color:#111;padding:18px 16px;font-family:"Vincent","Bebas Neue",Impact,sans-serif;font-size:1.35rem;letter-spacing:.06em;text-transform:uppercase;line-height:1.1;transition:transform .2s,box-shadow .2s}
+.mp .list a:nth-child(even){background:var(--blue)}
+.mp .list a:hover{transform:translateY(-3px);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.mp .list small{font-family:"Jost",Arial,sans-serif;font-size:.8rem;letter-spacing:.02em;text-transform:none;opacity:.85;margin-top:6px}
+.mp .toast a{color:#111}
+.mp .dot{filter:drop-shadow(0 0 3px rgba(0,0,0,.55))}
+.mp .list a:nth-child(odd) small,.mp .list a:nth-child(even) small{color:#111}
+
+.mp header{display:flex;align-items:center;gap:32px;flex-wrap:wrap;padding:8px 2px 12px}
+.mp header .logo{display:block;height:auto;flex:0 0 auto}
+.mp header .ht{flex:1 1 280px;min-width:0}
+.mp .foot{margin-top:28px}
+.mp .foot .draw{width:100%;max-width:1600px;margin:0 auto;aspect-ratio:1182/109;height:auto;background-color:#86CEF5;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center bottom;mask-position:center bottom;-webkit-mask-size:100% 100%;mask-size:100% 100%;
+ -webkit-mask-composite:source-over}
+.mp .foot .band{display:flex;align-items:center;gap:18px;background:#86CEF5;padding:14px 18px}
+.mp .foot .ln{flex:1;height:2px;background:#fff}
+.mp .foot .url{color:#fff;font-family:"Vincent","Bebas Neue",Impact,sans-serif;font-size:1.5rem;letter-spacing:.08em;white-space:nowrap}
+@media(max-width:560px){.mp .foot .url{font-size:1.1rem}}
+
+/* ---- use the full space ---- */
+.mp{max-width:none;width:100%;padding:0}
+.mp header{padding:0 0 14px}
+.mp .foot{margin-top:22px;margin-bottom:0}
+.mp .wrap{padding:0}
+/* trim the empty padding Squarespace puts around this section (tweak --mp-top if the header overlaps) */
+.page-section:has(.mp){--mp-top:clamp(96px,9vw,170px);min-height:0!important;height:auto!important}
+.page-section:has(.mp) .content-wrapper{padding-top:var(--mp-top)!important;padding-bottom:0!important;padding-left:clamp(12px,3vw,48px)!important;padding-right:clamp(12px,3vw,48px)!important;min-height:0!important}
+.page-section:has(.mp) .content,.page-section:has(.mp) .fluid-engine{min-height:0!important;row-gap:0!important}
+.page-section:has(.mp) .fe-block,.page-section:has(.mp) .sqs-block-content{margin-bottom:0!important}
+/* ---- intro text in the site's voice ---- */
+.mp header h1{color:#1a1a1a}
+.mp header p{font-family:"EB Garamond",Garamond,Georgia,serif;font-size:1.35rem;line-height:1.35;color:#1a1a1a;opacity:1;margin:12px 0 0;max-width:46ch}
+/* ---- scroll hint ---- */
+.mp .hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:4;background:rgba(17,17,17,.78);color:#fff;padding:9px 18px;border-radius:999px;font-family:"Jost",Arial,sans-serif;font-size:.85rem;letter-spacing:.04em;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+.mp .hint.on{opacity:1}
+.mp svg#map.act{outline:3px solid #BFD84A;outline-offset:-3px}
+</style>
+</head>
+<body>
+<div class="mp">
+<header><div class="ht">
+<h1>Our Projects Across Nepal</h1>
+<p>Select a marker to explore a project. Use + and − to zoom, or click the map and scroll.</p>
+</div></header>
+<div class="wrap">
+<div class="box">
+<svg id="map" viewBox="0 0 860 505" role="img" aria-label="Terrain map of Nepal with Manavta project locations">
+<defs>
+<linearGradient id="land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7F5FD"/><stop offset=".27" stop-color="#FFFFFF"/><stop offset=".34" stop-color="#F2F7DB"/><stop offset=".41" stop-color="#E5EFB7"/><stop offset=".48" stop-color="#D9E892"/><stop offset=".56" stop-color="#CCE06E"/><stop offset=".64" stop-color="#BFD84A"/><stop offset="1" stop-color="#BFD84A"/></linearGradient>
+<linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset=".1" stop-color="#555"/><stop offset=".3" stop-color="#fff"/><stop offset=".52" stop-color="#fff"/><stop offset=".65" stop-color="#555"/><stop offset=".8" stop-color="#222"/></linearGradient>
+<mask id="mtn"><rect width="860" height="505" fill="url(#mg)"/></mask>
+<filter id="relief" x="0" y="0" width="100%" height="100%">
+<feTurbulence type="fractalNoise" baseFrequency=".014 .022" numOctaves="6" seed="11" result="n"/>
+<feDiffuseLighting in="n" lighting-color="#fff" surfaceScale="9" diffuseConstant="1.15"><feDistantLight azimuth="305" elevation="48"/></feDiffuseLighting></filter>
+<filter id="fine" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".12" numOctaves="3" seed="3"/><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .1  0 0 0 0 .1  0 0 0 .5 -.1"/></filter>
+<filter id="glow"><feGaussianBlur stdDeviation="3"/></filter>
+<radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="vp">
+<rect width="860" height="505" fill="url(#land)"/>
+<rect width="860" height="505" filter="url(#relief)" mask="url(#mtn)" style="mix-blend-mode:multiply" opacity=".4"/>
+<rect width="860" height="505" filter="url(#fine)" opacity=".1"/>
+<path id="dim" fill="#86CEF5" fill-opacity=".95" fill-rule="evenodd"/>
+<g id="rivers" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round"></g>
+<g id="borders" fill="none" stroke="#fff" stroke-opacity=".6" stroke-dasharray="5 3" stroke-width="1"></g>
+<path id="nglow" fill="none" stroke="#ffffff" stroke-width="5" opacity=".6" filter="url(#glow)"/>
+<path id="nepal" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
+<g id="labels"></g>
+<g id="peaks"></g>
+<g id="cities"></g>
+<g id="pins"></g>
+</g>
+<rect width="860" height="505" fill="url(#vig)" pointer-events="none"/>
+</svg>
+<div class="toast" id="toast"></div>
+<div class="tip" id="tip"><b id="tn"></b><span id="tt"></span><br><button id="more" type="button">See more →</button></div>
+<div class="hint" id="hint">Click the map to zoom with your scroll wheel</div>
+<div class="ctl"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Reset">⌂</button></div>
+</div>
+<div class="list" id="list"></div>
+<footer class="foot"><div class="band"><span class="ln"></span><span class="url">WWW.MANAVTAPROJECT.ORG</span><span class="ln"></span></div></footer>
+
+</div>
+</div>
+<script>
+var S=75,K=.88,X0=78.5,Y0=31.2,W=860,H=505;
+function px(o,a){return[(o-X0)*S*K,(Y0-a)*S]}
+function path(a,close){return"M"+a.map(function(p){var q=px(p[0],p[1]);return q[0].toFixed(1)+","+q[1].toFixed(1)}).join("L")+(close?"Z":"")}
+var NEPAL=[[80.06,28.83],[80.2,29.2],[80.1,29.7],[80.3,30.15],[80.6,30.45],[81.0,30.2],[81.4,30.05],[81.8,30.35],[82.1,30.3],[82.7,29.95],[83.4,29.5],[84.0,29.3],[84.25,28.9],[84.6,28.6],[85.0,28.4],[85.35,28.25],[85.8,28.2],[86.5,28.1],[86.95,27.95],[87.5,27.85],[88.15,27.9],[88.1,27.4],[88.1,26.9],[88.2,26.4],[87.5,26.4],[86.5,26.45],[85.6,26.6],[85.0,26.75],[84.2,27.4],[83.7,27.4],[83.2,27.5],[82.7,27.7],[82.0,28.15],[81.5,28.4],[81.0,28.75],[80.4,28.65]];
+var BHUTAN=[[88.75,27.3],[88.85,27.35],[89.1,27.9],[89.5,28.2],[90.3,28.3],[91.0,27.95],[91.6,27.9],[92.1,27.1],[91.6,26.85],[90.5,26.8],[89.5,26.75],[88.9,26.95]];
+var BANGLA=[[88.15,26.1],[88.5,26.6],[89.0,26.3],[89.8,25.8],[89.9,25.3],[91.0,25.2],[92.0,25.1],[92.6,24.5]];
+var RIVERS=[["Ganges",[[78.5,29.9],[79.4,28.7],[80.3,26.45],[81.85,25.4],[83.0,25.3],[85.1,25.6],[87.0,25.25],[88.0,24.9],[88.7,24.4]],2.2],
+["Karnali",[[81.8,30.1],[81.6,29.4],[81.28,28.65],[81.1,28.1],[81.3,27.5]],1.6],
+["Gandaki",[[83.7,29.3],[83.6,28.6],[84.3,27.9],[84.3,27.4],[84.7,27.15],[85.1,25.7]],1.6],
+["Koshi",[[87.5,28.1],[87.2,27.6],[87.15,26.9],[87.0,26.4],[87.2,25.6],[87.3,25.3]],1.6],
+["Tsangpo",[[78.9,30.9],[80.9,30.5],[83.3,29.4],[86.0,29.25],[88.0,29.2],[89.5,29.2],[91.0,29.3]],1.8]];
+var CITIES=[["Kathmandu",85.32,27.72,1],["Pokhara",83.99,28.21,1],["Biratnagar",87.28,26.45,1],["Nepalgunj",81.62,28.05,1],["Jumla",82.18,29.27,0],["Patna",85.14,25.6,1],["Lucknow",80.95,26.85,1],["Gorakhpur",83.37,26.76,1],["Thimphu",89.64,27.47,1],["Lhasa",91.1,29.65,1]];
+var PEAKS=[["Mt. Everest",86.93,27.99],["Kanchenjunga",88.15,27.7],["Dhaulagiri",83.49,28.7],["Annapurna",83.82,28.6]];
+var PROJECTS=[
+{name:"Pilot Project",place:"Lauke Village, Nuwakot",lon:85.17,lat:27.92,url:"https://www.manavtaproject.org/nuwakot",side:-1},
+{name:"Nepal Earthquake Project",place:"Jholunge, Sindhupalchowk",lon:85.62,lat:27.8,url:"https://www.manavtaproject.org/nepal-earthquake-project",side:1},
+{name:"Namuna School",place:"Jumla District",lon:82.18,lat:29.27,url:"https://www.manavtaproject.org/projectnamuna",side:1},
+{name:"Project Kalika",place:"Kalika Basic School, Tatopani (Jumla area)",lon:81.95,lat:29.2,url:"https://www.manavtaproject.org/projectkalika",side:-1},
+{name:"COVID-19 Emergency Response",place:"See the project page",url:"https://www.manavtaproject.org/covid-19-emergency-response"}];
+var $=function(i){return document.getElementById(i)};
+var e1=path([[0,0]].map(function(){return[X0,Y0]}),0);
+$("dim").setAttribute("d","M0,0H"+W+"V"+H+"H0Z"+path(NEPAL,1));
+$("nepal").setAttribute("d",path(NEPAL,1));$("nglow").setAttribute("d",path(NEPAL,1));
+$("borders").innerHTML='<path d="'+path(BHUTAN,1)+'"/><path d="'+path(BANGLA,0)+'"/>';
+$("rivers").innerHTML=RIVERS.map(function(r){return'<path d="'+path(r[1],0)+'" stroke-width="'+r[2]+'" opacity=".9"/>'}).join("");
+$("labels").innerHTML=[["CHINA (TIBET)",83.5,30.6],["INDIA",82.5,25.6],["NEPAL",84.0,27.0],["BHUTAN",90.2,27.2],["BANGLADESH",89.6,24.8]].map(function(l){var p=px(l[1],l[2]);return'<text class="cn" x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle"'+(l[0]=="NEPAL"?' style="font-size:22px;opacity:.9;fill:#fff"':'')+'>'+l[0]+'</text>'}).join("");
+$("peaks").innerHTML=PEAKS.map(function(k){var p=px(k[1],k[2]);return'<path d="M'+(p[0]-4)+','+(p[1]+3)+'l4,-8l4,8z" fill="#fff" stroke="#222" stroke-width=".7"/><text class="ct" font-size="8" x="'+(p[0]+7)+'" y="'+(p[1]-1)+'">'+k[0]+'</text>'}).join("");
+$("cities").innerHTML=CITIES.map(function(c){var p=px(c[1],c[2]);return'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(c[3]?2.5:2)+'" fill="#fff" stroke="#000" stroke-width=".6"/><text class="ct" font-size="8.5" x="'+(p[0]+5)+'" y="'+(p[1]+3)+'">'+c[0]+'</text>'}).join("");
+var vb={x:0,y:0,w:W,h:H};
+function apply(){chk();$("map").style.setProperty("--z",W/vb.w);if(typeof svg!=="undefined"&&svg)svg.style.touchAction=vb.w<W-1?"none":"pan-y";$("map").setAttribute("viewBox",vb.x+" "+vb.y+" "+vb.w+" "+vb.h);pins()}
+function pins(){var z=W/vb.w,h="";
+PROJECTS.forEach(function(p,i){if(p.lon==null)return;var q=px(p.lon,p.lat),r=7/z,sd=p.side||1;
+h+='<g data-i="'+i+'" class="pin" role="link" tabindex="0" aria-label="'+p.name+'"><circle class="pulse" cx="'+q[0]+'" cy="'+q[1]+'" r="'+r+'" fill="none" stroke="#ffffff" stroke-width="'+2/z+'" style="transform-box:fill-box;transform-origin:center"/><circle class="dot" cx="'+q[0]+'" cy="'+q[1]+'" r="'+r+'" fill="#86CEF5" stroke="#fff" stroke-width="'+2.5/z+'"/><text class="pl" font-size="'+12/z+'" stroke-width="'+3/z+'" x="'+(q[0]+sd*12/z)+'" y="'+(q[1]-9/z)+'" text-anchor="'+(sd>0?"start":"end")+'">'+p.name+'</text></g>'});
+$("pins").innerHTML=h}
+function zoom(f){var cx=vb.x+vb.w/2,cy=vb.y+vb.h/2,w=Math.min(W,Math.max(W/8,vb.w/f)),h=w*H/W;vb={x:cx-w/2,y:cy-h/2,w:w,h:h};clamp();apply()}
+function clamp(){vb.x=Math.max(0,Math.min(W-vb.w,vb.x));vb.y=Math.max(0,Math.min(H-vb.h,vb.y))}
+$("zi").onclick=function(){stopAnim();focused=false;zoom(1.6)};
+$("zo").onclick=function(){if(tipOn||focused||flying||pendingReset){hideTip();focused=false;pendingReset=false;animTo([0,0],W,0,700);return}zoom(1/1.6)};
+$("zr").onclick=function(){resetNow()};
+var dr=null,svg=$("map");
+function zoomAt(f,cx,cy){stopAnim();focused=false;var r=svg.getBoundingClientRect(),px0=vb.x+(cx-r.left)/r.width*vb.w,py0=vb.y+(cy-r.top)/r.height*vb.h,w=Math.min(W,Math.max(W/10,vb.w/f)),h=w*H/W;vb={x:px0-(cx-r.left)/r.width*w,y:py0-(cy-r.top)/r.height*h,w:w,h:h};clamp();apply()}
+var ptrs={},lastD=0,lastM=null;
+function nPtr(){return Object.keys(ptrs).length}
+function pinchInfo(){var k=Object.keys(ptrs),a=ptrs[k[0]],b=ptrs[k[1]];return{d:Math.hypot(a.x-b.x,a.y-b.y),x:(a.x+b.x)/2,y:(a.y+b.y)/2}}
+svg.addEventListener("pointerdown",function(e){if(e.target.closest&&e.target.closest(".pin"))return;ptrs[e.pointerId]={x:e.clientX,y:e.clientY};try{svg.setPointerCapture(e.pointerId)}catch(x){}
+ if(nPtr()==2){var pi=pinchInfo();lastD=pi.d;lastM={x:pi.x,y:pi.y}}});
+svg.addEventListener("pointermove",function(e){var p=ptrs[e.pointerId];if(!p)return;var k=vb.w/svg.getBoundingClientRect().width;
+ if(nPtr()==1){if(vb.w<W-1){vb.x-=(e.clientX-p.x)*k;vb.y-=(e.clientY-p.y)*k;clamp();apply()}p.x=e.clientX;p.y=e.clientY}
+ else if(nPtr()==2){p.x=e.clientX;p.y=e.clientY;var pi=pinchInfo();if(lastD>0)zoomAt(pi.d/lastD,pi.x,pi.y);if(lastM){vb.x-=(pi.x-lastM.x)*(vb.w/svg.getBoundingClientRect().width);vb.y-=(pi.y-lastM.y)*(vb.w/svg.getBoundingClientRect().width);clamp();apply()}lastD=pi.d;lastM={x:pi.x,y:pi.y}}});
+function endP(e){delete ptrs[e.pointerId];lastD=0;lastM=null;if(nPtr()==2){var pi=pinchInfo();lastD=pi.d;lastM={x:pi.x,y:pi.y}}}
+svg.addEventListener("pointerup",endP);svg.addEventListener("pointercancel",endP);
+var mapActive=false,hintT=null;
+function setActive(v){mapActive=v;svg.classList.toggle("act",v)}
+svg.addEventListener("pointerdown",function(){setActive(true)},true);
+svg.addEventListener("mouseleave",function(){setActive(false)});
+document.addEventListener("pointerdown",function(e){if(!svg.contains(e.target))setActive(false)});
+function showHint(){var h=$("hint");h.classList.add("on");clearTimeout(hintT);hintT=setTimeout(function(){h.classList.remove("on")},1500)}
+svg.addEventListener("wheel",function(e){
+ if(e.ctrlKey||mapActive){e.preventDefault();zoomAt(Math.exp(-e.deltaY*(e.deltaMode?0.05:0.0016)),e.clientX,e.clientY)}
+ else showHint()},{passive:false});
+$("list").innerHTML=PROJECTS.map(function(p,i){return'<a data-i="'+i+'" class="go" role="link" tabindex="0">'+p.name+'<small>'+p.place+'</small></a>'}).join("");
+
+var DESC={
+"Pilot Project":"Our pilot project in Lauke Village, Nuwakot District, the first step in our work in Nepal.",
+"Nepal Earthquake Project":"Our earthquake response supporting the community of Jholunge in Sindhupalchowk District.",
+"Namuna School":"Supporting Namuna School and its community in remote Jumla District.",
+"Project Kalika":"Supporting Kalika Basic School in the Tatopani area of Jumla.",
+"COVID-19 Emergency Response":"Our emergency response to the COVID-19 pandemic in Nepal."};
+var flying=false,tipOn=false,tipVb=null,typer=null,cur=-1;
+function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+var animId=0,focused=false,pendingReset=false;
+function animTo(q,wT,yf,D,cb){var id=++animId;flying=true;var h1=wT*H/W,x1=Math.max(0,Math.min(W-wT,q[0]-wT/2)),y1=Math.max(0,Math.min(H-h1,q[1]-h1*yf)),a=JSON.parse(JSON.stringify(vb)),t0=Date.now();
+ (function step(){if(id!==animId)return;var t=Math.min(1,(Date.now()-t0)/D),e=ease(t);
+  vb={x:a.x+(x1-a.x)*e,y:a.y+(y1-a.y)*e,w:a.w+(wT-a.w)*e,h:a.h+(h1-a.h)*e};apply();
+  if(t<1)setTimeout(step,16);else{flying=false;cb&&cb()}})()}
+function stopAnim(){animId++;flying=false}
+function hideTip(){cur=-1;tipOn=false;clearInterval(typer);var t=$("tip");t.classList.remove("on");$("more").classList.remove("show")}
+function chk(){if(tipOn&&!flying&&tipVb&&(Math.abs(vb.w-tipVb.w)>.5||Math.abs(vb.x-tipVb.x)>.5||Math.abs(vb.y-tipVb.y)>.5))hideTip()}
+function showTip(i){var p=PROJECTS[i],q=px(p.lon,p.lat),r=svg.getBoundingClientRect(),sx=(q[0]-vb.x)/vb.w*r.width,sy=(q[1]-vb.y)/vb.h*r.height,t=$("tip"),hw=Math.min(135,r.width*.4);
+ t.style.left=Math.max(hw,Math.min(r.width-hw,sx))+"px";t.style.bottom=Math.max(10,r.height-sy+24)+"px";
+ $("tn").textContent=p.name;var tt=$("tt"),txt=DESC[p.name]||p.place||"",n=0;tt.innerHTML='<i class="caret"></i>';
+ tipVb=JSON.parse(JSON.stringify(vb));tipOn=true;cur=i;t.classList.add("on");clearInterval(typer);
+ typer=setInterval(function(){n++;tt.textContent=txt.slice(0,n);if(n<txt.length){var c=document.createElement("i");c.className="caret";tt.appendChild(c)}else{clearInterval(typer);$("more").classList.add("show")}},18)}
+
+function flyTo(i){
+ var p=PROJECTS[i];if(!p)return;if(p.lon==null){hideTip();go(p);return}
+ hideTip();focused=true;pendingReset=false;
+ animTo(px(p.lon,p.lat),W/4,.62,900,function(){showTip(i)})}
+$("more").onclick=function(){if(!tipOn||cur<0||!$("more").classList.contains("show"))return;var i=cur,p=PROJECTS[i];hideTip();
+ animTo(px(p.lon,p.lat),W/10,.5,1000,function(){pendingReset=true;go(p);setTimeout(function(){animTo([0,0],W,0,900,function(){pendingReset=false;focused=false})},400)})};
+function resetNow(){stopAnim();pendingReset=false;focused=false;hideTip();vb={x:0,y:0,w:W,h:H};apply()}
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&pendingReset)resetNow()});
+window.addEventListener("focus",function(){if(pendingReset)resetNow()});
+window.addEventListener("pageshow",function(){resetNow()});
+function go(p){
+ var framed=false;try{framed=window.top!==window.self}catch(e){framed=true}
+ if(!framed){window.location.href=p.url;return}
+ var w=null;try{w=window.open(p.url,"_blank")}catch(e){}
+ if(!w){var t=$("toast");t.innerHTML='<a href="'+p.url+'" target="_blank" rel="noopener">Open '+p.name+' ↗</a>';t.style.display="block";setTimeout(function(){t.style.display="none"},8000)}}
+function onClick(e){var a=e.target.closest&&e.target.closest("[data-i]");if(!a)return;e.preventDefault();flyTo(+a.getAttribute("data-i"))}
+var pd=null;
+$("pins").addEventListener("pointerdown",function(e){var g=e.target.closest&&e.target.closest("[data-i]");pd=g?{i:+g.getAttribute("data-i"),x:e.clientX,y:e.clientY}:null});
+window.addEventListener("pointerup",function(e){if(!pd)return;var d=pd;pd=null;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<12)flyTo(d.i)});
+window.addEventListener("pointercancel",function(){pd=null});document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.getAttribute&&e.target.getAttribute("data-i")!=null)flyTo(+e.target.getAttribute("data-i"))});$("list").addEventListener("click",onClick);
+window.addEventListener("pageshow",function(){flying=false});
+
+apply();
+</script>
+</body>
+</html>

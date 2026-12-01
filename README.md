@@ -21,8 +21,6 @@ Manavta is a non-profit that works on water, sanitation and hygiene (WASH) in sc
 | [Nepal Earthquake Project](https://www.manavtaproject.org/nepal-earthquake-project) | Jholunge, Sindhupalchowk | Started in November 2015, after the 25 April 2015 earthquake destroyed the village. With partner NGO Educating Nepal, the team built 3 urine-diverting toilets, plus greenhouses that use the fertiliser. They also trained 15 people to build and maintain the toilets and taught WASH lessons to 125 students at Suryoda Primary School. |
 | [Namuna School](https://www.manavtaproject.org/projectnamuna) | Namuna Primary School, Jumla | Jumla is one of the most remote districts in Nepal. Manavta is the first group to run a WASH project at this school. The plan is a gender-friendly toilet block for more than 280 students, hygiene lessons for students and their families, and community campaigns with health workers, teachers and local artists. |
 | [Project Kalika](https://www.manavtaproject.org/projectkalika) | Kalika Basic School, Tatopani, Jumla | Most of the 110 students are from the Dalit community, and they shared one broken toilet with no working water. So far Manavta has put in new toilet pans, laid pipes from a local spring to bring clean water, and repaired the taps and hand-washing station. Phase 2, starting February 2026, adds UV filtering for drinking water, WASH lessons for the whole community and possibly more toilets. |
-| COVID-19 Emergency Response | Nepal | Manavta's emergency response to the COVID-19 pandemic. This project has no marker on the map, only a card. |
-
 Find out more or donate at [manavtaproject.org](https://www.manavtaproject.org).
 
 ## Features
